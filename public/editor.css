@@ -800,9 +800,6 @@
   .-ml-1 {
     margin-left: calc(var(--spacing) * -1);
   }
-  .-ml-3 {
-    margin-left: calc(var(--spacing) * -3);
-  }
   .-ml-4 {
     margin-left: calc(var(--spacing) * -4);
   }
@@ -5035,21 +5032,6 @@
   .md\:p-\[1rem_0rem_1\.5rem_1\.5rem\] {
     @media (width >= 48rem) {
       padding: 1rem 0rem 1.5rem 1.5rem;
-    }
-  }
-  .md\:p-\[1rem_0rem_1\.5rem_2rem\] {
-    @media (width >= 48rem) {
-      padding: 1rem 0rem 1.5rem 2rem;
-    }
-  }
-  .md\:p-\[1rem_0rem_2rem_2rem\] {
-    @media (width >= 48rem) {
-      padding: 1rem 0rem 2rem 2rem;
-    }
-  }
-  .md\:p-\[2rem_0rem_2rem_2rem\] {
-    @media (width >= 48rem) {
-      padding: 2rem 0rem 2rem 2rem;
     }
   }
   .md\:px-6 {
