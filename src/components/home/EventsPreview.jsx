@@ -98,11 +98,11 @@ const EventsPreview = ({ events: sanityEvents = [] }) => {
         {/* bg-[radial-gradient(ellipse_500%_180%_at_40%_0%,#fff,#f6ffe6)]  */}
         <div className="flex flex-col lg:grid lg:grid-cols-3 gap-2 md:gap-10 lg:gap-24 relative isolate rounded-[21px] p-2 bg-[radial-gradient(ellipse_500%_180%_at_50%_0%,#fff,#f4f4f4)] overflow-hidden before:content-[''] before:absolute before:inset-0 before:-z-10 before:pointer-events-none before:bg-[url('/images/shared/noise-2.png')] before:bg-repeat before:bg-[length:180px_180px] before:opacity-30 shadow-[inset_0_2px_12px_-6px_rgba(0,0,0,0.08)] border-t-[1px] border-t-[rgba(0,0,0,0.0356)] border-b border-white">
           {/* Left — 33% */}
-          <div className="lg:col-span-1 flex flex-col justify-between p-[1rem] md:p-[2rem_0rem_2rem_2rem]">
+          <div className="lg:col-span-1 flex flex-col justify-between p-[1rem] md:p-[1rem_0rem_1.5rem_1.5rem]">
             <div>
               <RevealAnimation delay={0.1}>
                 <Image
-                  className="size-[50px] md:size-[60px] -ml-3 mb-2 md:mb-0"
+                  className="size-[50px] md:size-[60px] -ml-4 mb-2 md:mb-0"
                   src="/images/home/golf-ball.png"
                   width={300}
                   height={300}
@@ -110,13 +110,14 @@ const EventsPreview = ({ events: sanityEvents = [] }) => {
                 />
               </RevealAnimation>
               <RevealAnimation delay={0.2}>
-                <h2 className="leading-[1.1] text-[1.75rem] md:text-[2.5rem] text-bushwood-700 pb-2 md:pb-1 -ml-1 area-700">
-                  Upcoming <br />
-                  Events
+                <h2 className="leading-[1.1] text-[1.75rem] md:text-[2rem] text-bushwood-700 pb-2 md:pb-1 -ml-1 area-700">
+                  Upcoming Events
                 </h2>
               </RevealAnimation>
               <RevealAnimation delay={0.3}>
-                <p className="text-black/60 pb-5 text-[12px] md:text-[14px]">Take a look at what's coming up at Shamrock!</p>
+                <p className="text-black/60 pb-5 text-[12px] md:text-[14px]">
+                  Take a look at what's coming up at Shamrock!
+                </p>
               </RevealAnimation>
             </div>
 
@@ -145,7 +146,11 @@ const EventsPreview = ({ events: sanityEvents = [] }) => {
                           <p className="md:hidden text-bushwood-700 text-[12px] pb-1 area-600">
                             {formatFullEventDate(event.date)}
                           </p>
-                          <p className={cn('text-black/70 text-[11px] md:text-[13px]', event.linkQuestionMark ? 'pb-4' : 'pb-0')}>
+                          <p
+                            className={cn(
+                              'text-black/70 text-[11px] md:text-[13px]',
+                              event.linkQuestionMark ? 'pb-4' : 'pb-0',
+                            )}>
                             {event.body}
                           </p>
                           {event.flyerQuestionMark && event.flyerUrl && (
