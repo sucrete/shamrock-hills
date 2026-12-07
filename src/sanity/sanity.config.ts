@@ -5,7 +5,7 @@ import { visionTool } from '@sanity/vision';
 import { media } from 'sanity-plugin-media';
 
 import { deskStructure } from './deskStructure';
-// import { emailMarketingTool } from './tools/EmailMarketingTool';
+import { emailMarketingTool } from './tools/EmailMarketingTool';
 
 import './custom.css';
 
@@ -34,7 +34,20 @@ export default defineConfig({
         media(),
       ],
 
-  // tools: (prev) => [...prev, emailMarketingTool],
+  // Token login so custom tools can read the user's token via useClient().config().token
+  // (the Email Marketing tool sends it to /api/cm-session for verification).
+  auth: {
+    loginMethod: 'token',
+  },
+
+  // Header order: Content first, Email Marketing right after it. Drop the built-in
+  // "releases" tool (shown as "Releases" or, with releases disabled, "Scheduled Drafts").
+  tools: (prev) => {
+    const tools = prev.filter((t) => t.name !== 'releases');
+    const contentIndex = tools.findIndex((t) => t.name === 'structure');
+    tools.splice(contentIndex + 1, 0, emailMarketingTool);
+    return tools;
+  },
 
   releases: {
     enabled: false,

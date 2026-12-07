@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "editor-css": "postcss src/styles/editor.entry.css -o public/editor.css --config postcss-editor",
     "editor-css:watch": "postcss src/styles/editor.entry.css -o public/editor.css --config postcss-editor --watch",
-    "postinstall": "tsx folder-rename.ts --utb"
+    "postinstall": "tsx folder-rename.ts --utb",
+    "test:cm-session": "node --import tsx --test src/app/api/cm-session/route.test.ts"
   },
   "dependencies": {
     "@codemirror/lang-html": "^6.4.12",
